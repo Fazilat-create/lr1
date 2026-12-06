@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Название вкладки браузера скрипт заменит на название темы -->
+  <title>Тема · Вероятность и статистика</title>
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Unbounded:wght@600&display=swap">
+
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Шапка такая же, как на главной -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <img class="logo__mark" src="assets/icons/logo.svg" alt="">
+        <span>Вероятность<span class="logo__x">×</span>Статистика</span>
+      </a>
+
+      <nav class="nav" aria-label="Основное меню">
+        <a class="nav__link" href="index.html">Главная</a>
+        <a class="nav__link nav__link--active" href="index.html#courses">Темы курса</a>
+        <a class="nav__link" href="index.html#about">О проекте</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Всё содержимое темы вставляет js/topic.js -->
+  <main class="container topic-page" id="topic-page">
+    <p class="loading">Загружаем тему…</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p><span class="site-footer__brand">Вероятность × Статистика</span> · электронный учебник для 8 класса</p>
+      <p>Учебный проект, 2026</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/topic.js"></script>
+</body>
+</html>

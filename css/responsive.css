@@ -1,0 +1,147 @@
+/* =========================================================
+   responsive.css — адаптация под разные экраны
+   Все media queries собраны здесь. Основные стили написаны
+   для компьютера, а ниже они меняются для узких экранов.
+
+   Точки перехода:
+   • до 960px — планшет и небольшой ноутбук
+   • до 640px — смартфон
+   ========================================================= */
+
+/* ---------- Планшет ---------- */
+@media (max-width: 960px) {
+
+  /* Приветствие: картинка уходит под текст */
+  .hero {
+    padding-top: 40px;
+    padding-bottom: 32px;
+  }
+
+  .hero__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 36px;
+  }
+
+  .hero__art {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  /* Четверти: две в ряд */
+  .quarter-tabs {
+    flex-wrap: wrap;
+  }
+
+  .quarter-tab {
+    flex: 1 1 calc(50% - 8px);
+  }
+
+  /* О проекте: блоки друг под другом */
+  .about {
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .features {
+    width: 100%;
+  }
+}
+
+/* ---------- Смартфон ---------- */
+@media (max-width: 640px) {
+
+  body {
+    font-size: 16px;
+  }
+
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* Шапка не закреплена: на телефоне она бы занимала много места */
+  .site-header {
+    position: static;
+  }
+
+  html {
+    scroll-padding-top: 16px;
+  }
+
+  .nav {
+    width: 100%;
+    margin-left: -12px;   /* выравниваем текст первого пункта по логотипу */
+  }
+
+  .nav__link {
+    padding: 0 12px;
+    font-size: 15px;
+  }
+
+  .section {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  /* Объявления: заголовок над списком, дата над текстом */
+  .notices__box {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .notices__head {
+    flex-basis: auto;
+  }
+
+  .notice {
+    flex-direction: column;
+  }
+
+  /* Четверти: компактные плитки 2 × 2 без иконок */
+  .quarter-tabs {
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .quarter-tab {
+    flex: 1 1 calc(50% - 5px);
+    padding: 14px;
+    gap: 6px;
+  }
+
+  .quarter-tab__icon {
+    display: none;
+  }
+
+  .quarter-tab__roman {
+    font-size: 26px;
+  }
+
+  .quarter-tab__title {
+    font-size: 15px;
+  }
+
+  /* Темы: одна карточка в ряд */
+  .topic-list {
+    gap: 12px;
+  }
+
+  .topic-list__item {
+    flex-basis: 100%;
+  }
+
+  .topic-card {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  /* Страница темы: кнопки «назад/вперёд» друг под другом */
+  .pager {
+    flex-direction: column;
+  }
+
+  .pager__link {
+    flex-basis: auto;
+  }
+}

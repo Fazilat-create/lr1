@@ -1,0 +1,341 @@
+/* =========================================================
+   components.css — повторяющиеся элементы
+   Каждый компонент оформлен один раз и используется
+   для всех четвертей и тем. Для новой темы ничего
+   дописывать здесь не нужно.
+   ========================================================= */
+
+/* ---------- Объявления ---------- */
+.notices__box {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px 32px;
+  padding: 24px 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.notices__head {
+  flex: 0 0 200px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.notices__icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--peach-soft);
+  color: var(--accent);
+}
+
+.notices__title {
+  font-size: 20px;
+}
+
+.notices__list {
+  flex: 1 1 auto;
+  min-width: 0;
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.notice {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+
+.notice + .notice {
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+
+.notice__meta {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.notice__date {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+/* ---------- Переключатель четвертей ---------- */
+.quarter-tabs {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+/* Каждая четверть — кнопка. Выбранная получает aria-pressed="true" */
+.quarter-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 20px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-lg);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.quarter-tab:hover {
+  border-color: var(--peach);
+  box-shadow: var(--shadow);
+}
+
+.quarter-tab[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--peach-soft);
+  box-shadow: var(--shadow);
+}
+
+.quarter-tab__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.quarter-tab__number {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.quarter-tab__roman {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.quarter-tab__icon {
+  width: 48px;
+  height: 48px;
+}
+
+.quarter-tab__title {
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+/* ---------- Список тем выбранной четверти ---------- */
+.topics-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 720px;
+  margin-bottom: 24px;
+}
+
+.topics-head__title {
+  font-size: clamp(22px, 2.6vw, 28px);
+}
+
+.topics-head__text {
+  color: var(--muted);
+}
+
+.topic-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Две карточки в ряд (в responsive.css на телефоне — одна) */
+.topic-list__item {
+  flex: 0 1 calc(50% - 8px);
+  display: flex;
+}
+
+.topic-card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  text-decoration: none;
+  transition: box-shadow .15s ease, transform .15s ease;
+}
+
+a.topic-card:hover {
+  color: var(--ink);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.topic-card__number {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--peach-soft);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.topic-card__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.topic-card__title {
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.topic-card__summary {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.topic-card__arrow {
+  flex: none;
+  color: var(--accent);
+  font-size: 22px;
+  transition: transform .15s ease;
+}
+
+a.topic-card:hover .topic-card__arrow {
+  transform: translateX(4px);
+}
+
+/* Тема ещё не готова: карточка приглушена и не кликабельна */
+.topic-card--soon {
+  background: transparent;
+  border-style: dashed;
+  box-shadow: none;
+}
+
+.topic-card--soon .topic-card__number {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.topic-card--soon .topic-card__title {
+  color: var(--muted);
+}
+
+/* ---------- Сообщения: «тем пока нет», ошибки загрузки ---------- */
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 720px;
+  padding: 24px 28px;
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.message__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+}
+
+.message__text {
+  color: var(--muted);
+}
+
+.message--error {
+  border: 1px solid var(--peach);
+  background: var(--peach-soft);
+}
+
+.loading {
+  color: var(--muted);
+}
+
+/* Сообщение или «Загружаем…» на странице темы — с отступами сверху и снизу */
+.topic-page > .loading,
+.topic-page > .message {
+  margin-top: 40px;
+  margin-bottom: 64px;
+}
+
+/* ---------- Ссылки «предыдущая / следующая тема» ---------- */
+.pager__link {
+  flex: 0 1 calc(50% - 8px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  text-decoration: none;
+  transition: box-shadow .15s ease;
+}
+
+.pager__link:hover {
+  color: var(--ink);
+  box-shadow: var(--shadow-hover);
+}
+
+.pager__link--next {
+  margin-left: auto;    /* если предыдущей темы нет, «следующая» всё равно справа */
+  text-align: right;
+}
+
+.pager__label {
+  color: var(--accent-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pager__title {
+  font-weight: 600;
+}
+
+/* ---------- Заглушка для разделов темы (уберём на этапе 3) ---------- */
+.stage-note {
+  padding: 28px;
+  border: 2px dashed var(--peach);
+  border-radius: var(--radius-lg);
+  color: var(--muted);
+}

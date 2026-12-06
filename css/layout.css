@@ -1,0 +1,307 @@
+/* =========================================================
+   layout.css — крупные части страниц
+   Шапка, приветственный блок, секции, «О проекте», подвал,
+   хлебные крошки и заголовок страницы темы.
+   Раскладка везде сделана на Flexbox.
+   ========================================================= */
+
+/* ---------- Шапка ---------- */
+.site-header {
+  position: sticky;   /* шапка остаётся вверху при прокрутке */
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;    /* на узком экране меню переносится под логотип */
+  gap: 8px 24px;
+  min-height: 72px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--ink);
+}
+
+.logo__mark {
+  width: 34px;
+  height: 34px;
+}
+
+.logo__x {
+  color: var(--accent);
+  padding: 0 2px;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;   /* удобно нажимать пальцем */
+  padding: 0 16px;
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 16px;
+  text-decoration: none;
+  transition: background-color .15s ease;
+}
+
+.nav__link:hover {
+  background: var(--peach-soft);
+  color: var(--ink);
+}
+
+/* Пункт меню текущей страницы */
+.nav__link--active {
+  background: var(--peach-soft);
+  color: var(--accent-ink);
+}
+
+/* ---------- Приветственный блок ---------- */
+.hero {
+  padding-top: 64px;
+  padding-bottom: 48px;
+}
+
+.hero__inner {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+.hero__text {
+  flex: 1 1 55%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+}
+
+.hero__title {
+  font-size: clamp(36px, 5.6vw, 64px);   /* clamp: размер плавно меняется с шириной экрана */
+  line-height: 1.08;
+  letter-spacing: -.025em;
+}
+
+.hero__title span {
+  color: var(--accent);
+}
+
+.hero__lead {
+  max-width: 34em;
+  color: var(--muted);
+  font-size: clamp(18px, 1.6vw, 20px);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  padding-top: 6px;
+}
+
+.hero__note {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.hero__art {
+  flex: 1 1 45%;
+  max-width: 440px;
+}
+
+.hero__art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Секции главной страницы ---------- */
+.section {
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+.section__head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 660px;
+  margin-bottom: 32px;
+}
+
+.section__title {
+  font-size: clamp(26px, 3.4vw, 38px);
+  letter-spacing: -.01em;
+}
+
+.section__lead {
+  color: var(--muted);
+  font-size: 18px;
+}
+
+/* ---------- О проекте ---------- */
+.about {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+.about__text {
+  flex: 1 1 55%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 36em;
+}
+
+.about__text p {
+  color: var(--muted);
+}
+
+.about__text .about__intro {
+  color: var(--ink);
+  font-size: 19px;
+}
+
+.features {
+  flex: 1 1 45%;
+  list-style: none;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: var(--peach-soft);
+}
+
+.features__title {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+}
+
+.feature + .feature {
+  border-top: 1px solid var(--peach);
+}
+
+.feature__mark {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- Подвал ---------- */
+.site-footer {
+  margin-top: 24px;
+  padding-top: 32px;
+  padding-bottom: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.site-footer__brand {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* =========================================================
+   Страница темы
+   ========================================================= */
+
+/* Хлебные крошки: Главная / I четверть / Тема */
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding-top: 32px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.breadcrumbs a {
+  color: var(--muted);
+}
+
+.breadcrumbs a:hover {
+  color: var(--accent-ink);
+}
+
+.breadcrumbs__current {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.page-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 760px;
+  padding-top: 20px;
+  padding-bottom: 36px;
+}
+
+.page-head__title {
+  font-size: clamp(30px, 4.4vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -.02em;
+}
+
+.page-head__lead {
+  color: var(--muted);
+  font-size: 18px;
+}
+
+/* Кнопки «предыдущая / следующая тема» */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 40px;
+  margin-bottom: 64px;
+}

@@ -1,0 +1,178 @@
+/* =========================================================
+   main.css — основа оформления
+   Здесь: цвета и шрифты (переменные), базовые стили
+   и общие мелкие элементы (кнопки, метки, контейнер).
+   Чтобы поменять цвет на всём сайте, достаточно
+   изменить переменную в блоке :root.
+   ========================================================= */
+
+:root {
+  /* Цвета */
+  --bg: #FBF6EE;          /* молочный фон страницы */
+  --surface: #FFFFFF;     /* фон карточек */
+  --ink: #2B2420;         /* основной текст */
+  --muted: #6B5E55;       /* второстепенный текст */
+  --line: #ECE1D4;        /* рамки и разделители */
+  --accent: #DE6A22;      /* оранжевый: кнопки, иконки */
+  --accent-ink: #B4511A;  /* тёмно-оранжевый: ссылки и текст (лучше читается) */
+  --peach: #F8D3B3;       /* персиковый */
+  --peach-soft: #FDEEE1;  /* светло-персиковый: подложки */
+  --grid: #EBCFB6;        /* точки «миллиметровки» в декоре */
+
+  /* Шрифты */
+  --font-display: "Unbounded", "Golos Text", Arial, sans-serif;  /* заголовки */
+  --font-body: "Golos Text", "Segoe UI", Arial, sans-serif;      /* основной текст */
+  --font-mono: "JetBrains Mono", Consolas, monospace;            /* формулы, даты, номера */
+
+  /* Скругления и тени */
+  --radius: 14px;
+  --radius-lg: 22px;
+  --shadow: 0 1px 2px rgba(91, 56, 26, .05), 0 10px 28px rgba(91, 56, 26, .07);
+  --shadow-hover: 0 2px 4px rgba(91, 56, 26, .06), 0 16px 36px rgba(91, 56, 26, .11);
+
+  /* Ширина колонки с содержимым */
+  --container: 1120px;
+}
+
+/* ---------- Базовые стили ---------- */
+
+/* Ширина элемента включает padding и border — так проще считать размеры */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;   /* плавная прокрутка к якорям (#courses и т. д.) */
+  scroll-padding-top: 96px;  /* чтобы закреплённая шапка не закрывала заголовок раздела */
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+
+  /* Подвал всегда внизу окна, даже если на странице мало текста */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;  /* переносит строки заголовка более ровно */
+}
+
+p, ul, ol {
+  margin: 0;
+}
+
+a {
+  color: var(--accent-ink);
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Заметная рамка при переходе по элементам клавишей Tab */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Контейнер: ограничивает ширину и даёт отступы по бокам ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+/* ---------- Надпись над заголовком («Математика · 8 класс») ---------- */
+.eyebrow {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+/* ---------- Кнопки ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;           /* удобно нажимать пальцем */
+  padding: 12px 26px;
+  border: 0;
+  border-radius: 999px;
+  font: 600 17px/1.2 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .15s ease;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.btn--primary:hover {
+  background: var(--accent-ink);
+  color: var(--surface);
+}
+
+.btn--light {
+  background: var(--peach-soft);
+  color: var(--accent-ink);
+}
+
+.btn--light:hover {
+  background: var(--peach);
+  color: var(--ink);
+}
+
+/* ---------- Маленькие метки («Новое», «Скоро», «Сейчас») ---------- */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--peach-soft);
+  color: var(--accent-ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.badge--muted {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+/* Текст виден только программам экранного доступа (для незрячих), но не на экране */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
