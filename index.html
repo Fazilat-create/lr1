@@ -1,98 +1,175 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Вероятность и статистика · 8 класс</title>
+  <meta name="description" content="Электронный учебник для 8 класса: случайные события, работа с данными, вероятность.">
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+
+  <!-- Шрифты Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Unbounded:wght@600&display=swap">
+
+  <!-- Наши стили: порядок важен — сначала основа, в конце адаптация -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 
-  <header class="navbar">
-    <a href="index.html" class="navbar__logo">
-      <span class="navbar__logo-icon">P</span>
-      <span>Вероятность</span>
-    </a>
+  <!-- ===================== ШАПКА ===================== -->
+  <header class="site-header" id="top">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <img class="logo__mark" src="assets/icons/logo.svg" alt="">
+        <span>Вероятность<span class="logo__x">×</span>Статистика</span>
+      </a>
 
-    <button class="navbar__burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-
-    <nav class="navbar__nav" id="mainNav">
-      <div class="dropdown" id="courseDropdown">
-        <button class="dropdown__toggle" id="courseToggle" aria-expanded="false">
-          Курс
-          <svg class="dropdown__chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </button>
-        <div class="dropdown__menu" id="courseMenu" role="menu"></div>
-      </div>
-      <a href="#about">О проекте</a>
-    </nav>
+      <nav class="nav" aria-label="Основное меню">
+        <a class="nav__link nav__link--active" href="index.html" aria-current="page">Главная</a>
+        <a class="nav__link" href="#courses">Темы курса</a>
+        <a class="nav__link" href="#about">О проекте</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero__text">
-        <span class="hero__badge">8 класс · интерактивный учебник</span>
-        <h1 class="hero__title">Мир<br>вероятности</h1>
-        <p class="hero__desc">
-          Четыре четверти, 34 темы. Теория, примеры и домашние задания в одном месте. Начни изучать статистику прямо сейчас.
-        </p>
-        <a href="#quarters" class="btn btn--primary">Начать обучение →</a>
-      </div>
-      <div class="hero__art" aria-hidden="true">
-        <div class="hero__circle hero__circle--1"></div>
-        <div class="hero__circle hero__circle--2"></div>
-        <div class="hero__circle hero__circle--3">
-          <span>P</span>
+
+    <!-- ===================== ПРИВЕТСТВИЕ ===================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow">Математика · 8 класс</p>
+          <h1 class="hero__title" id="hero-title">Вероятность <span>и</span> статистика</h1>
+          <p class="hero__lead">Учимся понимать случайные события, анализировать данные и находить вероятность в задачах и повседневной жизни.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#courses">Начать обучение ↓</a>
+            <span class="hero__note">Теория, практика и домашние задания по четвертям</span>
+          </div>
+        </div>
+
+        <!-- Декор: гистограмма, кубик, монета и формула вероятности (нарисованы кодом SVG) -->
+        <div class="hero__art" aria-hidden="true">
+          <svg viewBox="0 0 440 360">
+            <defs>
+              <pattern id="hero-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+                <circle cx="11" cy="11" r="1.5" fill="var(--grid)"/>
+              </pattern>
+            </defs>
+            <rect width="440" height="360" rx="28" fill="var(--peach-soft)"/>
+            <rect width="440" height="360" rx="28" fill="url(#hero-dots)"/>
+
+            <rect x="34" y="34" width="186" height="50" rx="25" fill="var(--surface)" stroke="var(--line)"/>
+            <text x="127" y="66" text-anchor="middle" font-family="var(--font-mono)" font-size="19" font-weight="600" fill="var(--ink)"><tspan fill="var(--accent)">P</tspan>(A) = m / n</text>
+
+            <line x1="44" y1="300" x2="300" y2="300" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+            <rect x="60"  y="240" width="34" height="60"  rx="6" fill="var(--peach)"/>
+            <rect x="108" y="190" width="34" height="110" rx="6" fill="var(--peach)"/>
+            <rect x="156" y="140" width="34" height="160" rx="6" fill="var(--accent)"/>
+            <rect x="204" y="180" width="34" height="120" rx="6" fill="var(--peach)"/>
+            <rect x="252" y="230" width="34" height="70"  rx="6" fill="var(--peach)"/>
+            <g font-family="var(--font-mono)" font-size="13" fill="var(--muted)" text-anchor="middle">
+              <text x="77" y="322">1</text><text x="125" y="322">2</text><text x="173" y="322">3</text>
+              <text x="221" y="322">4</text><text x="269" y="322">5</text>
+            </g>
+            <polyline points="77,224 125,174 173,124 221,164 269,214" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
+            <g fill="var(--surface)" stroke="var(--ink)" stroke-width="2">
+              <circle cx="77" cy="224" r="5"/><circle cx="125" cy="174" r="5"/><circle cx="173" cy="124" r="5"/>
+              <circle cx="221" cy="164" r="5"/><circle cx="269" cy="214" r="5"/>
+            </g>
+
+            <g transform="translate(318 52) rotate(10 42 42)">
+              <rect x="4" y="6" width="84" height="84" rx="18" fill="var(--peach)"/>
+              <rect width="84" height="84" rx="18" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+              <g fill="var(--ink)">
+                <circle cx="22" cy="22" r="6.5"/><circle cx="62" cy="22" r="6.5"/>
+                <circle cx="42" cy="42" r="6.5"/>
+                <circle cx="22" cy="62" r="6.5"/><circle cx="62" cy="62" r="6.5"/>
+              </g>
+            </g>
+
+            <g transform="translate(362 236)">
+              <circle r="40" fill="var(--accent)"/>
+              <circle r="29" fill="none" stroke="var(--peach)" stroke-width="2" stroke-dasharray="3 4"/>
+              <text y="10" text-anchor="middle" font-family="var(--font-display)" font-size="28" font-weight="600" fill="var(--surface)">1</text>
+            </g>
+          </svg>
         </div>
       </div>
     </section>
 
-    <!-- Объявления -->
-    <div class="notice">
-      <span class="notice__icon">📢</span>
-      <p><strong>Контрольная</strong> по II четверти — 15 декабря. Повторите формулы дисперсии.</p>
-    </div>
-
-    <!-- Четверти -->
-    <section class="section" id="quarters">
-      <h2 class="section__title">Выберите четверть</h2>
-      <div class="quarters" id="quartersGrid"></div>
+    <!-- ===================== ОБЪЯВЛЕНИЯ =====================
+         Текст объявлений берётся из data/course.json (раздел "announcements").
+         Блок скрыт (hidden), пока скрипт не загрузит объявления. -->
+    <section class="notices" id="notices" aria-labelledby="notices-title" hidden>
+      <div class="container">
+        <div class="notices__box">
+          <div class="notices__head">
+            <span class="notices__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6L7 10H4Z M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+            </span>
+            <h2 class="notices__title" id="notices-title">Объявления</h2>
+          </div>
+          <ul class="notices__list" id="notices-list"></ul>
+        </div>
+      </div>
     </section>
 
-    <!-- О проекте -->
-    <section class="about" id="about">
-      <h2>О проекте</h2>
-      <p>
-        Учебник создан в рамках предмета «Компьютерные методы в образовании,
-        науке и производстве». HTML, CSS, JavaScript, адаптивная вёрстка.
-      </p>
+    <!-- ===================== ТЕМЫ КУРСА =====================
+         Кнопки четвертей и список тем рисует js/home.js по данным из course.json. -->
+    <section class="section" id="courses" aria-labelledby="courses-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Темы курса</p>
+          <h2 class="section__title" id="courses-title">Изучаем курс по четвертям</h2>
+          <p class="section__lead">Выберите четверть, чтобы увидеть её темы. В каждой теме есть теория, практика и домашнее задание.</p>
+        </div>
+
+        <!-- Сюда скрипт вставит кнопки четвертей -->
+        <div class="quarter-tabs" id="quarter-tabs" role="group" aria-label="Выбор четверти"></div>
+
+        <!-- Сюда скрипт вставит темы выбранной четверти -->
+        <div id="topics" aria-live="polite">
+          <p class="loading">Загружаем темы…</p>
+        </div>
+      </div>
     </section>
+
+    <!-- ===================== О ПРОЕКТЕ ===================== -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about">
+        <div class="about__text">
+          <p class="eyebrow">О проекте</p>
+          <h2 class="section__title" id="about-title">Учебник, который растёт вместе с курсом</h2>
+          <p class="about__intro">Исследуем случайные события, учимся работать с данными и находить закономерности.</p>
+          <p>Это электронный учебник по курсу «Вероятность и статистика» для 8 класса. Материалы собраны по четвертям. Внутри каждой четверти находятся темы занятий, а в каждой теме есть теория, практические задания и домашнее задание.</p>
+          <p>Проект создан в рамках дисциплины «Компьютерные методы в образовании, науке и производстве».</p>
+        </div>
+
+        <ul class="features" aria-labelledby="features-title">
+          <li class="features__title" id="features-title">Что есть в каждой теме</li>
+          <li class="feature"><span class="feature__mark" aria-hidden="true">Σ</span>Теория: презентация и конспект</li>
+          <li class="feature"><span class="feature__mark" aria-hidden="true">✓</span>Практика с автоматической проверкой</li>
+          <li class="feature"><span class="feature__mark" aria-hidden="true">Д</span>Домашнее задание</li>
+        </ul>
+      </div>
+    </section>
+
   </main>
 
-  <footer class="footer">
-    <p>© 2025 · Учебный проект · Вероятность и статистика · 8 класс</p>
+  <!-- ===================== ПОДВАЛ ===================== -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p><span class="site-footer__brand">Вероятность × Статистика</span> · электронный учебник для 8 класса</p>
+      <p>Учебный проект, 2026</p>
+    </div>
   </footer>
 
-  <!-- Модальное окно для списка тем -->
-  <div class="modal" id="topicsModal">
-    <div class="modal__overlay" id="modalOverlay"></div>
-    <div class="modal__content">
-      <button class="modal__close" id="modalClose" aria-label="Закрыть">×</button>
-      <h2 class="modal__title" id="modalTitle">Темы</h2>
-      <div class="modal__list" id="modalList"></div>
-    </div>
-  </div>
-
-  <div class="overlay" id="overlay"></div>
-
-  <script src="js/main.js"></script>
+  <!-- Скрипты: сначала data.js (общие функции), затем скрипт этой страницы -->
+  <script src="js/data.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>
